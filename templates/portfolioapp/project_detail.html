@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ project.title }} - Portfolio</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        header { background: #2c3e50; color: #fff; padding: 2rem 0; text-align: center; }
+        header h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        nav { background: #34495e; padding: 0.75rem 0; }
+        nav a { color: #fff; text-decoration: none; margin: 0 1rem; font-size: 0.9rem; }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .project-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .project-image { height: 300px; background: #eee; display: flex; align-items: center; justify-content: center; color: #888; font-size: 1rem; }
+        .project-image img { width: 100%; height: 100%; object-fit: cover; }
+        .project-body { padding: 1.5rem; }
+        .project-body h2 { font-size: 1.75rem; margin-bottom: 0.5rem; color: #2c3e50; }
+        .project-meta { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.85rem; color: #666; }
+        .project-meta span { background: #ecf0f1; padding: 0.25rem 0.6rem; border-radius: 4px; }
+        .project-description { font-size: 1rem; color: #444; line-height: 1.8; margin-bottom: 1.5rem; }
+        .project-links { display: flex; gap: 0.75rem; }
+        .project-links a { padding: 0.6rem 1.2rem; background: #3498db; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }
+        .project-links a:hover { background: #2980b9; }
+        .back-link { display: inline-block; margin-top: 1rem; color: #3498db; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        footer { background: #2c3e50; color: #fff; text-align: center; padding: 2rem 0; margin-top: 3rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Diego (dblzroch)</h1>
+    </header>
+    <nav>
+        <a href="{% url 'portfolioapp:project_list' %}">Back to Projects</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+    <div class="container">
+        <div class="project-card">
+            <div class="project-image">
+                {% if project.image_url %}<img src="{{ project.image_url }}" alt="{{ project.title }}">{% else %}No image available{% endif %}
+            </div>
+            <div class="project-body">
+                <div class="project-meta">
+                    {% if project.category %}<span>{{ project.category.name }}</span>{% endif %}
+                    <span>{{ project.created_at|date:"M d, Y" }}</span>
+                </div>
+                <h2>{{ project.title }}</h2>
+                <div class="project-description">{{ project.description|linebreaks }}</div>
+                {% if project.get_technologies_list %}
+                    <p><strong>Technologies:</strong></p>
+                    <div style="margin-bottom: 1rem;">
+                        {% for tech in project.get_technologies_list %}
+                            <span style="display:inline-block; background:#e8f4fd; color:#2980b9; padding:0.2rem 0.5rem; border-radius:3px; font-size:0.85rem; margin-right:0.4rem; margin-bottom:0.4rem;">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <div class="project-links">
+                    {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank">GitHub Repo</a>{% endif %}
+                    {% if project.demo_url %}<a href="{{ project.demo_url }}" target="_blank">Live Demo</a>{% endif %}
+                </div>
+            </div>
+        </div>
+        <a href="{% url 'portfolioapp:project_list' %}" class="back-link">&larr; Back to all projects</a>
+    </div>
+    <footer>
+        &copy; 2026 Diego (dblzroch). Built with Django.
+    </footer>
+</body>
+</html>
